@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:newsapp/core/theme/app_theme.dart';
 import 'package:newsapp/home/home_screen.dart';
 import 'package:newsapp/ui/splash_screen.dart';
+import 'package:newsapp/ui/view_full_articels.dart';
 
 void main(){
   runApp(MyApp());
@@ -29,7 +30,7 @@ class _MyAppState extends State<MyApp> {
 
       routes:{
         HomeScreen.routeName: (_)=>HomeScreen(),
-        SplashScreen.routeName:(_)=>SplashScreen()
+        SplashScreen.routeName:(_)=>SplashScreen(),
 
       },
       initialRoute: SplashScreen.routeName,
