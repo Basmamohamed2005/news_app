@@ -1,13 +1,15 @@
+@deprecated
 import 'package:dio/dio.dart';
-import 'package:newsapp/models/Sources_response.dart';
+
 import 'package:newsapp/models/articels_response.dart';
+import 'package:newsapp/models/sources_response.dart';
 
 class ApiManager {
   final dio=Dio();
   final String baseUrl="newsapi.org";
   final String apikey="106c5c06107e40979afb0c0fc939b4d2";
 
-  Future<SourceResponse?>getSource(String category)async{
+  Future<SourcesResponse?>getSource(String category)async{
     var url = Uri.https(baseUrl,"v2/top-headlines/sources",
     {
       "category":category,
@@ -19,7 +21,7 @@ class ApiManager {
        }
 
     ));
-    return SourceResponse.fromJson(response.data);
+    return SourcesResponse.fromJson(response.data);
   }
   Future<ArticelsResponse?>getArticels(String source)async{
     var url = Uri.https(baseUrl,"v2/everything",

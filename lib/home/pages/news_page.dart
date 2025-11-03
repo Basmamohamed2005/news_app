@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:newsapp/data/api/api_manager.dart';
-import 'package:newsapp/models/Sources_response.dart';
 import 'package:newsapp/models/articels_response.dart';
 import 'package:newsapp/models/category_dm.dart';
+import 'package:newsapp/models/sources_response.dart';
 import 'package:newsapp/widgets/artricels_card.dart';
 
 class NewsPage extends StatefulWidget{
@@ -26,7 +26,7 @@ class _NewsPageState extends State<NewsPage> {
     return Column(
       children: [
 
-        FutureBuilder<SourceResponse?>(
+        FutureBuilder<SourcesResponse?>(
             future: ApiManager().getSource(widget.categoryDm.id),
             builder: (context, snapshot) {
               if(snapshot.connectionState==ConnectionState.waiting){
