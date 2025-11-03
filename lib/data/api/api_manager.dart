@@ -1,11 +1,31 @@
-@deprecated
-import 'package:dio/dio.dart';
-
-import 'package:newsapp/models/articels_response.dart';
+﻿import 'package:dio/dio.dart';
 import 'package:newsapp/models/sources_response.dart';
+import 'package:newsapp/models/articels_response.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 class ApiManager {
-  final dio=Dio();
+  late Dio dio =buildDioObj();
+
+  Dio buildDioObj(){
+    Dio dio=Dio();
+    dio.options=BaseOptions(
+        baseUrl:"https://newsapi.org",
+      connectTimeout: Duration(seconds: 30),
+        receiveTimeout: Duration(seconds: 30),
+      headers: {
+        "Authorization":apikey
+
+      }
+    );
+    dio.interceptors.add((PrettyDioLogger(
+      responseHeader: true,
+      responseBody: true,
+      requestBody: true,
+      requestHeader: true,
+    )));
+    return dio;
+
+  }
   final String baseUrl="newsapi.org";
   final String apikey="106c5c06107e40979afb0c0fc939b4d2";
 
@@ -16,9 +36,6 @@ class ApiManager {
     }
     );
     var response=await dio.getUri(url,options: Options(
-       headers: {
-         "Authorization":apikey
-       }
 
     ));
     return SourcesResponse.fromJson(response.data);
@@ -30,9 +47,6 @@ class ApiManager {
     }
     );
     var response=await dio.getUri(url,options: Options(
-       headers: {
-         "Authorization":apikey
-       }
 
     ));
     return ArticelsResponse.fromJson(response.data);

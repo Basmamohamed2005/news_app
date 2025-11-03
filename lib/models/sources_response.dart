@@ -1,4 +1,4 @@
-import 'package:json_annotation/json_annotation.dart';
+﻿import 'package:json_annotation/json_annotation.dart';
 
 part 'sources_response.g.dart';
 
@@ -6,10 +6,10 @@ part 'sources_response.g.dart';
 class SourcesResponse {
   @JsonKey(name: "status")
   final String? status;
-  @JsonKey(name: "message")
-  final String? message;
   @JsonKey(name: "sources")
   final List<Sources>? sources;
+  @JsonKey(name: "message")
+  final String? message;
 
   SourcesResponse ({
     this.status,

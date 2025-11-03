@@ -1,8 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:newsapp/data/api/api_client.dart';
 import 'package:newsapp/data/api/api_manager.dart';
+import 'package:newsapp/models/sources_response.dart';
 import 'package:newsapp/models/articels_response.dart';
 import 'package:newsapp/models/category_dm.dart';
-import 'package:newsapp/models/sources_response.dart';
+import 'package:newsapp/ui/view_deatils.dart';
 import 'package:newsapp/widgets/artricels_card.dart';
 
 class NewsPage extends StatefulWidget{
@@ -27,10 +29,10 @@ class _NewsPageState extends State<NewsPage> {
       children: [
 
         FutureBuilder<SourcesResponse?>(
-            future: ApiManager().getSource(widget.categoryDm.id),
+            future: ApiClient(buildDioObj()).getSources(widget.categoryDm.id),
             builder: (context, snapshot) {
               if(snapshot.connectionState==ConnectionState.waiting){
-                return const Center(child: CircularProgressIndicator(),);
+                return const Center(child:LinearProgressIndicator(color: Colors.black,),);
               }
               else if (snapshot.hasError){
                 return  Center(child: Text(snapshot.error.toString()),);
@@ -50,9 +52,7 @@ class _NewsPageState extends State<NewsPage> {
                 else{
              if(errorMessage==null && articelsResponse==null){
                getArticels(data.sources?[0].id??" ");
-               setState(() {
 
-               });
 
                       }
                   return DefaultTabController(
@@ -84,13 +84,16 @@ class _NewsPageState extends State<NewsPage> {
           }
           else if (errorMessage!=null){
             return Center(child: Text(errorMessage!),);
+
           }
           else{
 
             var data=articelsResponse!.articles;
 
-            return ListView.separated(padding: EdgeInsets.all(16),
-                itemBuilder: (context, index) => ArtricelsCard(data![index]),
+            return ListView.separated(
+
+                padding: EdgeInsets.all(16),
+                itemBuilder: (context, index) => ArtricelsCard(articles:data![index],bottomSheetContent: ViewDeatils(articles: data![index],),),
                 separatorBuilder: (context, index) =>SizedBox(height: 16,),
                 itemCount:data?.length??0 );
           }
@@ -116,4 +119,5 @@ class _NewsPageState extends State<NewsPage> {
       });
     }
   }
+
 }
