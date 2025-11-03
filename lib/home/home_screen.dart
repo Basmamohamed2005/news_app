@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:newsapp/core/theme/app_Colors.dart';
 import 'package:newsapp/home/pages/categories_page.dart';
 import 'package:newsapp/home/pages/news_page.dart';

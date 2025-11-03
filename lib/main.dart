@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:newsapp/core/theme/app_theme.dart';
 import 'package:newsapp/home/home_screen.dart';
 import 'package:newsapp/ui/splash_screen.dart';

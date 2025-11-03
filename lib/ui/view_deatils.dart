@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:newsapp/models/articels_response.dart';
 import 'package:newsapp/ui/view_full_articels.dart';
 

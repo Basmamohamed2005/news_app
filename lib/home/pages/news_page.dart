@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:newsapp/data/api/api_client.dart';
 import 'package:newsapp/data/api/api_manager.dart';
 import 'package:newsapp/models/sources_response.dart';

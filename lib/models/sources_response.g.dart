@@ -18,26 +18,26 @@ SourcesResponse _$SourcesResponseFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$SourcesResponseToJson(SourcesResponse instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'message': instance.message,
       'sources': instance.sources,
+      'message': instance.message,
     };
 
 Sources _$SourcesFromJson(Map<String, dynamic> json) => Sources(
-      id: json['id'] as String?,
-      name: json['name'] as String?,
-      description: json['description'] as String?,
-      url: json['url'] as String?,
-      category: json['category'] as String?,
-      language: json['language'] as String?,
-      country: json['country'] as String?,
-    );
+  id: json['id'] as String?,
+  name: json['name'] as String?,
+  description: json['description'] as String?,
+  url: json['url'] as String?,
+  category: json['category'] as String?,
+  language: json['language'] as String?,
+  country: json['country'] as String?,
+);
 
 Map<String, dynamic> _$SourcesToJson(Sources instance) => <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-      'description': instance.description,
-      'url': instance.url,
-      'category': instance.category,
-      'language': instance.language,
-      'country': instance.country,
-    };
+  'id': instance.id,
+  'name': instance.name,
+  'description': instance.description,
+  'url': instance.url,
+  'category': instance.category,
+  'language': instance.language,
+  'country': instance.country,
+};
