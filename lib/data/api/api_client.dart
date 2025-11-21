@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:newsapp/models/articels_response.dart';
 import 'package:newsapp/models/sources_response.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:retrofit/retrofit.dart';
@@ -13,6 +14,8 @@ abstract class ApiClient {
   factory ApiClient(Dio dio) = _ApiClient;
   @GET('https://newsapi.org/v2/top-headlines/sources')
   Future <SourcesResponse> getSources(@Query('category') String category);
+  @GET('https://newsapi.org/v2/everything')
+  Future <ArticelsResponse> getArticels(@Query('sources') String sources);
 }
 Dio buildDioObj(){
   Dio dio=Dio();

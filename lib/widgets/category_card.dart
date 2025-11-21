@@ -1,12 +1,10 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:newsapp/core/theme/app_Colors.dart';
 import 'package:newsapp/models/category_dm.dart';
 
 class Categorycard extends StatelessWidget {
   final int index;
   final CategoryDm category;
-  final Function(int index ,CategoryDm category) onCategoryClick;
+  final Function  onCategoryClick;
 
 
   Categorycard({required this.index, required this.category ,required this.onCategoryClick} );
@@ -15,7 +13,7 @@ class Categorycard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        onCategoryClick(index,category);
+        onCategoryClick();
       },
       child: AspectRatio(
         aspectRatio:2381/1299 ,

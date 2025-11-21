@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:newsapp/models/articels_response.dart';
-import 'package:newsapp/ui/view_full_articels.dart';
+import 'package:newsapp/presentation/view_full_articels.dart';
 
 class ViewDeatils extends StatelessWidget {
   Articles articles;

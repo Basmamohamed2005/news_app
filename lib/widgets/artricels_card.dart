@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:newsapp/models/articels_response.dart';
-import 'package:newsapp/ui/view_deatils.dart';
+import 'package:newsapp/presentation/view_deatils.dart';
 
 class ArtricelsCard extends StatelessWidget {
   Articles articles;

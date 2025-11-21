@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:newsapp/models/sources_response.dart';
 import 'package:newsapp/models/articels_response.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
-
+@deprecated
 class ApiManager {
   late Dio dio =buildDioObj();
 

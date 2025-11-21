@@ -26,7 +26,7 @@ class ViewFullArticels extends StatelessWidget {
                 SizedBox(height: 16,),
                 Row(
                   children: [
-                    Text("By ",style: Theme.of(context)
+                    Text("By",style: Theme.of(context)
                       .textTheme.bodySmall!.copyWith(color: Colors.grey),textAlign: TextAlign.start,),
                     Text(articles.author??" ",style: Theme.of(context)
                     .textTheme.bodySmall!.copyWith(color: Colors.blueAccent,
@@ -50,7 +50,8 @@ class ViewFullArticels extends StatelessWidget {
                     },
                     child: Text("Read More" ,style: TextStyle(color: Colors.blueAccent,
                       decoration: TextDecoration.underline,
-                      decorationColor: Colors.blueAccent,
+                      decorationColor: Colors.blueAccent
+                      ,
                     ),)
                 )
 

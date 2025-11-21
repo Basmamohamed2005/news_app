@@ -1,0 +1,3 @@
+enum HomePagesTypes {
+  categoeris,newsPage
+}
